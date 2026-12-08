@@ -1,53 +1,128 @@
-@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+@import url("https://googleapis.com");
 @import url("component/botones.css");
 @import url("component/tarjetas.css");
 @import url("component/menu-lateral.css");
 
 * {
     box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 :root {
-    --color: rgb(227, 14, 14);
-    --font-size: 30px;
-    --padding-top: 25px;
-    --padding-bottom: 25px;
-    --padding-right: 18px;
-    --padding-left: 18px;
+    --bg-main: #f7f3ee;
+    --bg-sidebar: #ede4d8;
+    --bg-dark: #241711;
+    --text-primary: #2b1d16;
+    --text-light: #fdfbf7;
+    --accent: #b85d19;
+    --accent-hover: #964911;
+    --border-soft: #dfd3c3;
+    --espaciado-grande: 20px;
 }
 
 body {
-    background-color: #3b2f2f;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: 'Roboto', sans-serif;
 }
 
-a:hover {
-    text-decoration: underline;
+/* Macro-arquitectura global con Grid Areas */
+.app-layout {
+    display: grid;
+    grid-template-areas:
+        "header header"
+        "sidebar contenido"
+        "footer footer";
+    grid-template-rows: auto 1fr auto;
+    grid-template-columns: 250px 1fr;
+    gap: var(--espaciado-grande);
+    min-height: 100vh;
 }
 
+/* Vinculación de cada zona a su área */
 header {
-    background-color: #0c0b06;
-    background-image: url("cafe-granos.webp");
+    grid-area: header;
+    background-color: var(--bg-dark);
+    background-image: linear-gradient(rgba(20, 12, 8, 0.65), rgba(20, 12, 8, 0.65)), url("cafe-granos.webp");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
     height: 200px;
+    padding: 24px;
+    color: var(--text-light);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.nav__list {
+    list-style: none;
+    display: flex;
+    gap: 20px;
 }
 
 header nav a {
-    color: #6f4e37;
+    color: #f3e5d8;
     text-decoration: none;
     font-weight: bold;
+    transition: color 0.2s ease;
+}
+
+header nav a:hover {
+    color: #e2955a;
+    text-decoration: underline;
+}
+
+aside {
+    grid-area: sidebar;
+    background-color: var(--bg-sidebar);
+    padding: 24px;
+    border-right: 1px solid var(--border-soft);
 }
 
 main {
-    background-color: #eb0808e0;
+    grid-area: contenido;
+    background-color: var(--bg-main);
+    padding: 24px;
+}
+
+main h2 {
+    margin-bottom: 16px;
+    color: var(--text-primary);
+}
+
+/* Vitrina de productos Responsive Grid */
+.catalogo {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--espaciado-grande);
+}
+
+/* Opcional/Avanzado: Producto estrella asimétrico */
+.card--destacada {
+    grid-column: span 2;
 }
 
 footer {
-    background-color: #432e7d;
+    grid-area: footer;
+    background-color: var(--bg-dark);
+    color: #d7c7b7;
+    padding: 20px;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+footer p + p {
+    margin-top: 8px;
 }
 
 footer a {
-    color: #a0816c;
+    color: #e2955a;
     text-decoration: none;
+    margin: 0 4px;
+}
+
+footer a:hover {
+    text-decoration: underline;
 }
