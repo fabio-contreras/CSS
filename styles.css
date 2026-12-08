@@ -1,0 +1,53 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+@import url("component/botones.css");
+@import url("component/tarjetas.css");
+@import url("component/menu-lateral.css");
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --color: rgb(227, 14, 14);
+    --font-size: 30px;
+    --padding-top: 25px;
+    --padding-bottom: 25px;
+    --padding-right: 18px;
+    --padding-left: 18px;
+}
+
+body {
+    background-color: #3b2f2f;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+header {
+    background-color: #0c0b06;
+    background-image: url("cafe-granos.webp");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 200px;
+}
+
+header nav a {
+    color: #6f4e37;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+main {
+    background-color: #eb0808e0;
+}
+
+footer {
+    background-color: #432e7d;
+}
+
+footer a {
+    color: #a0816c;
+    text-decoration: none;
+}
